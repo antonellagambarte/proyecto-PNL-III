@@ -1,7 +1,7 @@
 """Evaluación del sistema completo: pasa un conjunto de preguntas y mide cada respuesta.
 
 Uso, desde la raíz del proyecto:
-    uv run python -m scripts.evaluar_sistema <nombre> [practica|test]
+    uv run python -m scripts.evaluar_sistema <nombre> [practica|test|robustez]
 
 El nombre identifica la corrida. Guarda en reports/<conjunto>/:
 - evaluacion_<nombre>.csv y .md: una fila por pregunta y los totales.
@@ -29,7 +29,7 @@ def main() -> None:
     nombre = sys.argv[1] if len(sys.argv) > 1 else "actual"
     conjunto = sys.argv[2] if len(sys.argv) > 2 else "practica"
     if not nombre.replace("_", "").isalnum() or conjunto not in CONJUNTOS:
-        sys.exit("Uso: python -m scripts.evaluar_sistema <nombre> [practica|test]. El nombre, sin espacios ni símbolos.")
+        sys.exit("Uso: python -m scripts.evaluar_sistema <nombre> [practica|test|robustez]. El nombre, sin espacios ni símbolos.")
     config = cargar_config()
     rutas = config["rutas"]
     configurar_logging(resolver_ruta(rutas["logs"]), config["logging"]["nivel"])
@@ -43,7 +43,7 @@ def main() -> None:
     for fila, parecido in zip(filas, parecidos):
         fila["parecido"] = parecido
 
-    # Cada conjunto en su carpeta: reports/practica o reports/test.
+    # Cada conjunto en su carpeta: reports/practica, reports/test o reports/robustez.
     reportes = resolver_ruta(rutas["reportes"]) / conjunto
     reportes.mkdir(parents=True, exist_ok=True)
     tabla = pd.DataFrame(filas)

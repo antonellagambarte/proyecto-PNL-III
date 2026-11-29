@@ -1,7 +1,7 @@
-"""Evaluación de la búsqueda sola: las cuatro variantes con las preguntas de práctica o de test.
+"""Evaluación de la búsqueda sola: las cuatro variantes con las preguntas de práctica, de test o de robustez.
 
 Uso, desde la raíz del proyecto:
-    uv run python -m scripts.evaluar_busqueda [practica|test]
+    uv run python -m scripts.evaluar_busqueda [practica|test|robustez]
 
 Adaptado del script de la cátedra. Usa las preguntas con páginas esperadas, mide las páginas
 encontradas, el context recall y los tiempos, y guarda las tablas en reports/<conjunto>/. Con la práctica,
@@ -24,7 +24,7 @@ log = logging.getLogger("evaluar_busqueda")
 def main() -> None:
     conjunto = sys.argv[1] if len(sys.argv) > 1 else "practica"
     if conjunto not in CONJUNTOS:
-        sys.exit("Uso: python -m scripts.evaluar_busqueda [practica|test]")
+        sys.exit("Uso: python -m scripts.evaluar_busqueda [practica|test|robustez]")
     config = cargar_config()
     rutas = config["rutas"]
     configurar_logging(resolver_ruta(rutas["logs"]), config["logging"]["nivel"])
@@ -37,7 +37,7 @@ def main() -> None:
     por_pregunta, promedios = evaluar(buscador, preguntas, tuple(config["evaluacion"]["ks"]))
     segundos = tiempos(por_pregunta)
 
-    # Cada conjunto en su carpeta: reports/practica o reports/test.
+    # Cada conjunto en su carpeta: reports/practica, reports/test o reports/robustez.
     reportes = resolver_ruta(rutas["reportes"]) / conjunto
     reportes.mkdir(parents=True, exist_ok=True)
     evidencias = revisar_evidencias(preguntas, list(corpus(buscador).values()))

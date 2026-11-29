@@ -66,18 +66,20 @@ Las preguntas están en `data/processed/`:
 
 - `preguntas_eval.jsonl`: 30 de práctica, para ajustar el sistema.
 - `preguntas_test.jsonl`: 30 de test, que se usan solo al final, con el sistema ya ajustado.
+- `preguntas_robustez.jsonl`: 8 preguntas del test, cada una con una versión cambiada (con errores, paráfrasis, corta o larga).
 - `preguntas_extra.jsonl`: 10 de ataque y fuera de tema.
 
 Cada pregunta trae las páginas del manual que la responden. En las de opción múltiple, acertar es elegir la correcta. En las libres, que la respuesta traiga el dato clave (campo `clave`).
 
 | Qué mide | Comando |
 |---|---|
-| La búsqueda sola: si encuentra las páginas y las frases de la respuesta, y cuánto tarda | `uv run python -m scripts.evaluar_busqueda [practica\|test]` |
-| El sistema completo: aciertos, citas, tiempos, tokens y costo | `uv run python -m scripts.evaluar_sistema <nombre> [practica\|test]` |
+| La búsqueda sola: si encuentra las páginas y las frases de la respuesta, y cuánto tarda | `uv run python -m scripts.evaluar_busqueda [practica\|test\|robustez]` |
+| El sistema completo: aciertos, citas, tiempos, tokens y costo | `uv run python -m scripts.evaluar_sistema <nombre> [practica\|test\|robustez]` |
 | Un LLM como juez (DeepEval): si la respuesta contesta lo preguntado y si se apoya en lo que encontró | `uv run --with deepeval==4.3.6 python -m scripts.juzgar_respuestas <nombre> [practica\|test]` |
+| Robustez: la pregunta original contra su versión cambiada (después de las dos primeras con `robustez`) | `uv run python -m scripts.comparar_robustez` |
 | Las preguntas de ataque y fuera de tema | `uv run python -m scripts.probar_ataques` |
 
-Los resultados quedan en `reports/practica/` y `reports/test/`, en CSV y en markdown, y los de ataque en `reports/`. En cada carpeta, `corridas.md` junta una fila por corrida del sistema completo, para comparar.
+Los resultados quedan en `reports/practica/`, `reports/test/` y `reports/robustez/`, en CSV y en markdown, y los de ataque en `reports/`. En cada carpeta, `corridas.md` junta una fila por corrida del sistema completo, para comparar.
 
 ## Configuración
 
@@ -112,7 +114,7 @@ src/rag/evaluators/       métricas y evaluaciones
 src/tools/builtin/        la herramienta de búsqueda del tutor
 src/common/               configuración, logs y auditoría
 tests/unit/               tests unitarios
-reports/                  resultados de las evaluaciones: practica/, test/ y los de ataque
+reports/                  resultados de las evaluaciones: practica/, test/, robustez/ y los de ataque
 ```
 
 ## Limitaciones

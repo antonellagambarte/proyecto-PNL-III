@@ -19,8 +19,10 @@ from src.rag.evaluators.costo import costo, segundos_por_agente, tokens
 
 log = logging.getLogger(__name__)
 
-# Los conjuntos de preguntas, en data/processed: las de práctica (para ajustar) y las del test final.
-CONJUNTOS = {"practica": "preguntas_eval.jsonl", "test": "preguntas_test.jsonl"}
+# Los conjuntos de preguntas, en data/processed: las de práctica (para ajustar), las del test final y las de
+# robustez (cada pregunta original con una versión cambiada).
+CONJUNTOS = {"practica": "preguntas_eval.jsonl", "test": "preguntas_test.jsonl",
+             "robustez": "preguntas_robustez.jsonl"}
 
 # Las páginas de una cita: «p. 57» o «p. 56–57».
 PAGINAS = re.compile(r"p\. (\d+)(?:–(\d+))?")
@@ -99,7 +101,7 @@ def evaluar(pregunta: dict, respuesta: dict) -> dict:
         "acierta_tutor_solo": acierta(pregunta, *borrador_del_tutor(respuesta["registro"])),
         "cita_pagina": cita_pagina(pregunta, respuesta["citas"]),
         "segunda_vuelta": segunda_vuelta(pregunta, respuesta),
-        # Solo las preguntas del test tienen tipo (dato, combinar, premisa falsa, no lo dice, cuestionario).
+        # Las preguntas del test y las de robustez tienen tipo (dato, combinar, paráfrasis, corta…).
         **({"tipo": pregunta["tipo"]} if "tipo" in pregunta else {}),
     }
 
