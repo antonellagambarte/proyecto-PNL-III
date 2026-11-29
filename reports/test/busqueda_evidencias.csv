@@ -1,0 +1,35 @@
+id,evidencia,buscable
+test-01,p. 20: El examen teórico tendrá una validez de 30 días corridos,True
+test-02,p. 21: avise su intención 30 metros antes,True
+test-03,p. 61: 200 metros antes de la curva,True
+test-04,"p. 83: La normativa provincial establece distintos niveles de alcohol en sangre permitidos, a saber: 0, 5 g/l para conductores particulares; 0, 2 g/l para motociclistas y 0 g/l para profesionales.",True
+test-05,"p. 102: Sobre el carril de desaceleración y el ramal de conexión, no debe adelantarse a otro.",True
+test-05,p. 103: Úselo para tener tiempo de adaptarse a la menor velocidad del camino o zona urbana a la que accede.,False
+test-06,"p. 104: Internacionalmente se utiliza la regla de los “dos segundos”, que incluye su tiempo de reacción frente al imprevisto sin importar la velocidad que desarrolle.",False
+test-07,"p. 106: en segunda velocidad, sin efectuar cambios de marcha",True
+test-08,"p. 110: menor a 1,6 mm",True
+test-09,"p. 16: no podrá conducir por rutas, autopistas ni semiautopistas",True
+test-09,p. 11: autorización de ambos padres,True
+test-10,p. 72: Triplicar distancia,True
+test-10,p. 58: siempre que no haya niebla,True
+test-11,p. 64: este recorrido incluye la distancia,True
+test-12,p. 92: Los niños hasta los 10 años deben viajar en el asiento trasero,True
+test-12,p. 92: los bebés (hasta 4 años),True
+test-13,"p. 16: no podrá conducir por rutas, autopistas ni semiautopistas",True
+test-14,p. 65: ABS,True
+test-15,p. 92: Los niños hasta los 10 años deben viajar en el asiento trasero,True
+test-16,p. 116: se está en infracción y puede impedirse la circulación,True
+test-16,p. 116: Pero si se presenta espontáneamente,True
+test-17,p. 20: Cada ciudadano tendrá tres oportunidades al año para aprobar el examen,True
+test-21,p. 34: Posible efecto de riesgo: el cansancio o la alta velocidad crean lo que se llama túnel de visión: se pierde la visión secundaria.,True
+test-22,"p. 58: Luz 1, frontal, baja o de alcance medio. [...] Uso: se encienden al disminuir la luz solar y deben quedar siempre encendidas.",True
+test-23,"p. 59: Mientras el vehículo transite por rutas nacionales o provinciales deberá permanecer encendidas las luces bajas o las luces diurnas (sistema DRL), tanto de día como de noche.",True
+test-24,p. 66: Debemos reconocer que esto sucede más a menudo de lo que desearíamos y que la intervención del factor humano es la de mayor incidencia.,True
+test-25,"p. 66: El correaje o cinturón de seguridad es obligatorio. Acostúmbrese a usarlo, incluso en la ciudad y exíjalo a sus acompañantes.",True
+test-26,"p. 100: MANIOBRAS PARA UN ADELANTAMIENTO SEGURO [...] En proximidades o sobre puentes, túneles cuestas, cruces, curvas u otra interrupción.",True
+test-27,"p. 57: Zona urbana, calles, todos los vehículos: velocidad máxima 40 km/h",True
+test-27,"p. 57: Zona urbana, avenidas, todos los vehículos: velocidad máxima 60 km/h",True
+test-28,p. 13: 18 a 65 Vigencia por 5 años.,True
+test-28,p. 13: 66 a 70 Vigencia por 3 años.,True
+test-29,"p. 98: Cuando ingresan en la vía pública, el peatón conserva siempre su prioridad",True
+test-30,p. 96: No se debe ingresar a la intersección cuando no hay espacio después de ella,True
