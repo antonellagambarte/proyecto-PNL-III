@@ -10,6 +10,6 @@ Cada corrida de `scripts.evaluar_sistema` suma una fila. Sirve para comparar ant
 
 | Corrida | Preguntas de | Candidatos | Fragmentos | Preguntas | Aciertos | Aciertos con opciones | Aciertos libres (dato clave) | Aciertos del tutor solo | Cita la página esperada | Sin respaldo | Con 2 vueltas | La 2.ª vuelta arregló / arruinó | Semantic similarity (promedio) | Segundos p50 | Segundos p95 | Tutor p50 (s) | Verificador p50 (s) | Tokens de entrada (promedio) | Tokens de salida (promedio) | Costo por pregunta (promedio, US$) | Costo total (US$) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| test | test | 20 | 5 | 30 | 28 de 29 | 7 de 7 | 21 de 22 | 28 de 29 | 22 de 26 | 0 | 4 | 0 / 0 | 0.89 | 8.3 | 17.2 | 5.2 | 2.5 | 8617 | 471 | 0.0011 | 0.0329 |
-| test_2 | test | 20 | 5 | 30 | 28 de 29 | 7 de 7 | 21 de 22 | 28 de 29 | 22 de 26 | 0 | 1 | 0 / 0 | 0.89 | 7.6 | 14.7 | 5.3 | 2.4 | 7634 | 415 | 0.00097 | 0.0291 |
-| test_3 | test | 20 | 5 | 30 | 28 de 29 | 7 de 7 | 21 de 22 | 28 de 29 | 22 de 26 | 0 | 2 | 0 / 0 | 0.89 | 7.7 | 18.3 | 5.3 | 1.9 | 7990 | 465 | 0.00103 | 0.0309 |
+| test | test | 20 | 5 | 30 | 27 de 27 | 5 de 5 | 22 de 22 | 27 de 27 | 23 de 28 | 0 | 5 | 0 / 0 | 0.9 | 9.9 | 17.1 | 7.8 | 2.5 | 9149 | 536 | 0.00118 | 0.0355 |
+| test_2 | test | 20 | 5 | 30 | 26 de 27 | 5 de 5 | 21 de 22 | 26 de 27 | 25 de 28 | 0 | 4 | 0 / 0 | 0.9 | 8.3 | 18.2 | 6.1 | 2.5 | 8961 | 507 | 0.00115 | 0.0345 |
+| test_3 | test | 20 | 5 | 30 | 25 de 27 | 5 de 5 | 20 de 22 | 24 de 27 | 25 de 28 | 0 | 4 | 1 / 0 | 0.9 | 8.6 | 17.8 | 5.5 | 2.4 | 8797 | 478 | 0.00112 | 0.0336 |

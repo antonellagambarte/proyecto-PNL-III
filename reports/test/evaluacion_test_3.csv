@@ -1,31 +1,31 @@
 id,forma,veredicto,vueltas,acierta,acierta_tutor_solo,cita_pagina,segunda_vuelta,tipo,segundos,tokens_entrada,tokens_salida,tokens_en_cache,costo,conjunto,modelo,k_candidatos,k_fragmentos,segundos_tutor,segundos_verificador,parecido
-test-01,libre,aprobada,1,True,True,True,,dato,6.61,5504,160,0,0.00063,test,gpt-6-luna,20,5,5.3,1.3,0.864
-test-02,libre,aprobada,1,True,True,True,,dato,5.56,5717,189,0,0.000666,test,gpt-6-luna,20,5,4.34,1.21,0.857
-test-03,libre,aprobada,1,True,True,True,,dato,4.99,5614,140,4925,0.000631,test,gpt-6-luna,20,5,4.01,0.96,0.883
-test-04,libre,aprobada,1,True,True,True,,dato,6.07,5484,295,0,0.000696,test,gpt-6-luna,20,5,4.58,1.48,0.949
-test-05,libre,aprobada,1,True,True,True,,dato,7.43,5444,449,0,0.000769,test,gpt-6-luna,20,5,5.37,2.04,0.883
-test-06,libre,aprobada,1,True,True,True,,dato,5.84,5314,190,0,0.000626,test,gpt-6-luna,20,5,4.5,1.33,0.894
-test-07,libre,aprobada,1,True,True,True,,dato,8.15,5630,548,0,0.000837,test,gpt-6-luna,20,5,5.57,2.57,0.885
-test-08,libre,aprobada,1,True,True,True,,dato,5.9,5679,256,0,0.000696,test,gpt-6-luna,20,5,4.48,1.41,0.891
-test-09,libre,aprobada,1,True,True,True,,dato,5.43,5289,144,0,0.000601,test,gpt-6-luna,20,5,4.13,1.28,0.905
-test-10,libre,aprobada,1,True,True,False,,dato,5.33,5706,183,0,0.000662,test,gpt-6-luna,20,5,4.2,1.12,0.866
-test-11,libre,aprobada,1,True,True,True,,combinar,15.0,12327,1133,2798,0.001799,test,gpt-6-luna,20,5,10.36,4.63,0.916
-test-12,libre,aprobada,1,True,True,True,,combinar,7.96,5584,553,0,0.000835,test,gpt-6-luna,20,5,5.58,2.35,0.9
-test-13,libre,aprobada,1,,,True,,combinar,17.16,16052,1088,6950,0.002149,test,gpt-6-luna,20,5,14.34,2.81,0.945
-test-14,libre,aprobada,1,True,True,True,,combinar,9.74,11521,471,5262,0.001388,test,gpt-6-luna,20,5,7.17,2.56,0.932
-test-15,libre,aprobada,2,True,True,True,igual,premisa falsa,34.6,15317,1082,4846,0.002073,test,gpt-6-luna,20,5,29.38,5.22,0.905
-test-16,libre,aprobada,1,False,False,True,,premisa falsa,9.62,10274,375,4930,0.001215,test,gpt-6-luna,20,5,7.67,1.94,0.917
-test-17,libre,aprobada,1,True,True,True,,premisa falsa,6.9,5616,444,2472,0.000784,test,gpt-6-luna,20,5,4.9,1.98,0.892
-test-18,libre,aprobada,1,True,True,True,,premisa falsa,8.04,5547,443,0,0.000776,test,gpt-6-luna,20,5,5.59,2.44,0.915
-test-19,libre,aprobada,2,True,True,True,igual,no lo dice,19.27,15565,1512,5172,0.002312,test,gpt-6-luna,20,5,12.7,6.55,0.913
-test-20,libre,aprobada,1,True,True,,,no lo dice,9.43,10156,310,2453,0.001171,test,gpt-6-luna,20,5,7.59,1.82,0.879
-test-21,libre,aprobada,1,True,True,,,no lo dice,11.46,11352,660,2571,0.001465,test,gpt-6-luna,20,5,8.61,2.83,0.834
-test-22,libre,aprobada,1,True,True,,,no lo dice,9.41,10212,312,2461,0.001177,test,gpt-6-luna,20,5,7.66,1.74,0.873
-test-23,libre,aprobada,1,True,True,,,no lo dice,8.56,10905,322,2368,0.001252,test,gpt-6-luna,20,5,6.9,1.65,0.921
-test-24,opciones,aprobada,1,True,True,True,,cuestionario,5.03,5617,176,0,0.00065,test,gpt-6-luna,20,5,3.65,1.37,0.906
-test-25,opciones,aprobada,1,True,True,False,,cuestionario,5.3,5433,320,0,0.000703,test,gpt-6-luna,20,5,3.09,2.2,0.856
-test-26,opciones,aprobada,1,True,True,True,,cuestionario,9.98,5673,1069,0,0.001102,test,gpt-6-luna,20,5,4.13,5.84,0.849
-test-27,opciones,aprobada,1,True,True,False,,cuestionario,5.87,5330,332,0,0.000699,test,gpt-6-luna,20,5,3.58,2.29,0.838
-test-28,opciones,aprobada,1,True,True,False,,cuestionario,5.28,5688,267,0,0.000702,test,gpt-6-luna,20,5,3.54,1.74,0.906
-test-29,opciones,aprobada,1,True,True,True,,cuestionario,5.06,5631,200,0,0.000663,test,gpt-6-luna,20,5,3.86,1.2,0.857
-test-30,opciones,aprobada,1,True,True,True,,cuestionario,8.02,10511,318,2461,0.00121,test,gpt-6-luna,20,5,6.48,1.53,0.896
+test-01,libre,aprobada,1,True,True,True,,dato,7.15,5502,156,2442,0.000628,test,gpt-6-luna,20,5,5.18,1.96,0.884
+test-02,libre,aprobada,1,True,True,True,,dato,6.01,5736,245,0,0.000696,test,gpt-6-luna,20,5,4.18,1.81,0.931
+test-03,libre,aprobada,1,True,True,True,,dato,9.64,9797,496,2496,0.001228,test,gpt-6-luna,20,5,7.28,2.35,0.855
+test-04,libre,aprobada,1,True,True,True,,dato,6.96,5677,343,2503,0.000739,test,gpt-6-luna,20,5,4.81,2.14,0.895
+test-05,libre,aprobada,1,True,True,False,,dato,5.27,5707,159,2545,0.00065,test,gpt-6-luna,20,5,3.81,1.45,0.863
+test-06,libre,aprobada,1,True,True,True,,combinar,8.55,8902,564,0,0.001172,test,gpt-6-luna,20,5,5.92,2.62,0.918
+test-07,libre,aprobada,1,True,True,True,,combinar,11.06,11466,651,2532,0.001472,test,gpt-6-luna,20,5,7.57,3.48,0.897
+test-08,libre,aprobada,1,,,True,,combinar,22.42,11203,1167,4902,0.001704,test,gpt-6-luna,20,5,17.32,5.09,0.955
+test-09,libre,aprobada,1,True,True,True,,combinar,10.2,11760,504,5262,0.001428,test,gpt-6-luna,20,5,7.56,2.64,0.93
+test-10,libre,aprobada,2,True,True,True,igual,premisa falsa,13.29,14906,774,4765,0.001878,test,gpt-6-luna,20,5,8.28,4.99,0.921
+test-11,libre,aprobada,1,False,False,True,,premisa falsa,11.37,10061,525,2413,0.001269,test,gpt-6-luna,20,5,8.3,3.06,0.939
+test-12,libre,aprobada,2,True,True,True,igual,premisa falsa,15.4,15960,1067,7589,0.002129,test,gpt-6-luna,20,5,9.08,6.32,0.892
+test-13,libre,aprobada,2,True,True,True,igual,no lo dice,13.04,16122,836,7727,0.00203,test,gpt-6-luna,20,5,8.07,4.93,0.874
+test-14,libre,aprobada,1,True,True,,,no lo dice,13.38,16130,978,6960,0.002102,test,gpt-6-luna,20,5,8.72,4.65,0.84
+test-15,libre,aprobada,1,True,True,,,no lo dice,8.58,10676,416,4712,0.001276,test,gpt-6-luna,20,5,6.1,2.45,0.905
+test-16,opciones,aprobada,2,True,False,True,arreglo,cuestionario,12.1,15835,431,7552,0.001799,test,gpt-6-luna,20,5,8.53,3.55,0.882
+test-17,opciones,aprobada,1,True,True,True,,cuestionario,7.32,5785,474,0,0.000816,test,gpt-6-luna,20,5,3.6,3.71,0.904
+test-18,opciones,aprobada,1,True,True,False,,cuestionario,5.56,5330,291,0,0.000678,test,gpt-6-luna,20,5,3.56,1.99,0.838
+test-19,opciones,aprobada,1,True,True,False,,cuestionario,5.7,5733,292,0,0.000719,test,gpt-6-luna,20,5,3.56,2.12,0.897
+test-20,opciones,aprobada,1,True,True,True,,cuestionario,6.86,5590,367,0,0.000742,test,gpt-6-luna,20,5,4.46,2.37,0.896
+test-21,libre,aprobada,1,True,True,True,,con errores,5.07,5749,183,0,0.000666,test,gpt-6-luna,20,5,3.58,1.48,0.901
+test-22,libre,aprobada,1,True,True,True,,con errores,19.73,5670,284,2502,0.000709,test,gpt-6-luna,20,5,17.89,1.84,0.897
+test-23,libre,aprobada,1,True,True,True,,paráfrasis,5.77,5763,275,0,0.000714,test,gpt-6-luna,20,5,3.82,1.94,0.854
+test-24,libre,aprobada,1,True,True,True,,paráfrasis,7.06,5739,460,0,0.000804,test,gpt-6-luna,20,5,4.68,2.37,0.857
+test-25,libre,aprobada,1,True,True,True,,corta,4.51,5591,143,0,0.000631,test,gpt-6-luna,20,5,3.37,1.13,0.877
+test-26,libre,aprobada,1,True,True,True,,larga,5.43,5721,186,0,0.000665,test,gpt-6-luna,20,5,3.89,1.54,0.86
+test-27,libre,aprobada,1,,,True,,ambigua,8.59,5881,682,0,0.000929,test,gpt-6-luna,20,5,5.41,3.17,0.947
+test-28,libre,aprobada,1,,,True,,ambigua,6.65,6228,446,0,0.000846,test,gpt-6-luna,20,5,4.4,2.25,0.962
+test-29,libre,aprobada,1,True,True,True,,parcialmente respondible,9.54,11810,412,4002,0.001387,test,gpt-6-luna,20,5,7.17,2.35,0.933
+test-30,libre,aprobada,1,False,False,True,,parcialmente respondible,8.79,7888,533,0,0.001055,test,gpt-6-luna,20,5,5.62,3.17,0.972
