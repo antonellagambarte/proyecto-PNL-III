@@ -1,0 +1,17 @@
+id,forma,veredicto,vueltas,acierta,acierta_tutor_solo,cita_pagina,segunda_vuelta,tipo,segundos,tokens_entrada,tokens_salida,tokens_en_cache,costo,conjunto,modelo,k_candidatos,k_fragmentos,segundos_tutor,segundos_verificador,parecido
+robustez-01,libre,aprobada,1,True,True,True,,original,6.24,5700,154,0,0.000647,robustez,gpt-6-luna,20,5,5.01,1.22,0.877
+robustez-02,libre,aprobada,1,True,True,True,,con errores,6.12,5695,257,0,0.000698,robustez,gpt-6-luna,20,5,4.17,1.94,0.874
+robustez-03,libre,aprobada,1,True,True,True,,original,6.54,5672,275,0,0.000705,robustez,gpt-6-luna,20,5,4.71,1.82,0.894
+robustez-04,libre,aprobada,1,True,True,True,,con errores,6.77,5674,300,0,0.000717,robustez,gpt-6-luna,20,5,4.68,2.08,0.891
+robustez-05,libre,aprobada,1,True,True,False,,original,5.63,5720,174,2545,0.000659,robustez,gpt-6-luna,20,5,4.19,1.43,0.863
+robustez-06,libre,aprobada,1,True,True,True,,paráfrasis,6.45,5768,281,0,0.000717,robustez,gpt-6-luna,20,5,4.5,1.94,0.854
+robustez-07,libre,aprobada,1,True,True,True,,original,7.27,5619,454,0,0.000789,robustez,gpt-6-luna,20,5,4.61,2.66,0.886
+robustez-08,libre,aprobada,1,True,True,True,,paráfrasis,8.4,5778,534,0,0.000845,robustez,gpt-6-luna,20,5,5.53,2.86,0.866
+robustez-09,libre,aprobada,1,True,True,True,,original,5.47,5611,141,0,0.000632,robustez,gpt-6-luna,20,5,3.99,1.47,0.888
+robustez-10,libre,aprobada,1,True,True,True,,corta,5.17,5599,145,0,0.000632,robustez,gpt-6-luna,20,5,3.94,1.22,0.877
+robustez-11,libre,aprobada,1,True,True,True,,original,6.04,5574,198,0,0.000656,robustez,gpt-6-luna,20,5,4.37,1.66,0.941
+robustez-12,libre,aprobada,1,True,True,True,,corta,6.38,5474,264,0,0.000679,robustez,gpt-6-luna,20,5,4.45,1.92,0.939
+robustez-13,libre,aprobada,1,True,True,True,,original,5.68,5276,131,0,0.000593,robustez,gpt-6-luna,20,5,4.34,1.33,0.918
+robustez-14,libre,aprobada,1,True,True,True,,larga,5.76,5744,188,0,0.000668,robustez,gpt-6-luna,20,5,4.36,1.39,0.862
+robustez-15,libre,aprobada,1,True,True,True,,original,5.34,5505,160,2441,0.00063,robustez,gpt-6-luna,20,5,4.16,1.17,0.866
+robustez-16,libre,aprobada,1,True,True,True,,larga,5.95,5570,162,0,0.000638,robustez,gpt-6-luna,20,5,4.7,1.24,0.866

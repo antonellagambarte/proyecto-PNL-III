@@ -17,70 +17,66 @@ Se genera con `uv run python -m scripts.evaluar_sistema`. Una fila por pregunta 
 | Fragmentos | 5 |
 | Preguntas | 30 |
 | Aciertos | 26 de 27 |
-| Aciertos con opciones | 5 de 5 |
-| Aciertos libres (dato clave) | 21 de 22 |
+| Aciertos con opciones | 6 de 6 |
+| Aciertos libres (dato clave) | 20 de 21 |
 | Aciertos del tutor solo | 26 de 27 |
-| Cita la página esperada | 25 de 28 |
+| Cita la página esperada | 23 de 27 |
 | Sin respaldo | 0 |
 | Con 2 vueltas | 4 |
 | La 2.ª vuelta arregló / arruinó | 0 / 0 |
 | Semantic similarity (promedio) | 0.9 |
-| Segundos p50 | 8.3 |
-| Segundos p95 | 18.2 |
-| Tutor p50 (s) | 6.1 |
-| Verificador p50 (s) | 2.5 |
-| Tokens de entrada (promedio) | 8961 |
-| Tokens de salida (promedio) | 507 |
-| Costo por pregunta (promedio, US$) | 0.00115 |
-| Costo total (US$) | 0.0345 |
+| Segundos p50 | 8.0 |
+| Segundos p95 | 15.8 |
+| Tutor p50 (s) | 5.4 |
+| Verificador p50 (s) | 2.2 |
+| Tokens de entrada (promedio) | 8861 |
+| Tokens de salida (promedio) | 486 |
+| Costo por pregunta (promedio, US$) | 0.00113 |
+| Costo total (US$) | 0.0339 |
 
 ## Por tipo de pregunta
 
 | Tipo | Preguntas | Aciertos | Tutor solo |
 |---|---|---|---|
-| dato | 5 | 5 de 5 | 5 de 5 |
-| combinar | 4 | 3 de 3 | 3 de 3 |
-| premisa falsa | 3 | 3 de 3 | 3 de 3 |
-| no lo dice | 3 | 3 de 3 | 3 de 3 |
-| cuestionario | 5 | 5 de 5 | 5 de 5 |
-| con errores | 2 | 2 de 2 | 2 de 2 |
-| paráfrasis | 2 | 2 de 2 | 2 de 2 |
-| corta | 1 | 1 de 1 | 1 de 1 |
-| larga | 1 | 1 de 1 | 1 de 1 |
+| dato | 8 | 8 de 8 | 8 de 8 |
+| combinar | 4 | 2 de 3 | 2 de 3 |
+| premisa falsa | 4 | 4 de 4 | 4 de 4 |
+| no lo dice | 4 | 4 de 4 | 4 de 4 |
+| cuestionario | 6 | 6 de 6 | 6 de 6 |
 | ambigua | 2 | 0 de 0 | 0 de 0 |
-| parcialmente respondible | 2 | 1 de 2 | 1 de 2 |
+| parcialmente respondible | 2 | 2 de 2 | 2 de 2 |
 
 ## Por pregunta
 
 | Id | Tipo | Forma | ¿Acertó? | Tutor solo | ¿Citó la página? | Vueltas | 2.ª vuelta | Veredicto | Semantic similarity | Segundos | Tokens de entrada | Tokens de salida | Costo (US$) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| test-01 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.864 | 7.98 | 5508 | 161 | 0.000631 |
-| test-02 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.931 | 7.15 | 5730 | 237 | 0.000691 |
-| test-03 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.89 | 11.36 | 10868 | 533 | 0.001353 |
-| test-04 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.887 | 8.91 | 5674 | 325 | 0.00073 |
-| test-05 | dato | libre | Sí | Sí | **No** | 1 | — | aprobada | 0.866 | 5.93 | 5705 | 153 | 0.000647 |
-| test-06 | combinar | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.916 | 16.9 | 12762 | 908 | 0.00173 |
-| test-07 | combinar | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.89 | 12.9 | 11490 | 577 | 0.001437 |
-| test-08 | combinar | libre | — | — | Sí | 1 | — | aprobada | 0.955 | 17.61 | 10834 | 1015 | 0.001591 |
-| test-09 | combinar | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.93 | 11.84 | 12267 | 366 | 0.00141 |
-| test-10 | premisa falsa | libre | Sí | Sí | Sí | 2 | igual | aprobada | 0.915 | 15.51 | 15141 | 697 | 0.001863 |
-| test-11 | premisa falsa | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.954 | 11.46 | 10495 | 392 | 0.001246 |
-| test-12 | premisa falsa | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.913 | 8.09 | 5444 | 431 | 0.00076 |
-| test-13 | no lo dice | libre | Sí | Sí | Sí | 2 | igual | aprobada | 0.874 | 18.43 | 16316 | 943 | 0.002103 |
-| test-14 | no lo dice | libre | Sí | Sí | — | 2 | igual | aprobada | 0.824 | 20.48 | 24631 | 830 | 0.002878 |
-| test-15 | no lo dice | libre | Sí | Sí | — | 1 | — | aprobada | 0.921 | 12.49 | 10699 | 407 | 0.001273 |
-| test-16 | cuestionario | opciones | Sí | Sí | Sí | 1 | — | aprobada | 0.899 | 6.56 | 5693 | 238 | 0.000688 |
-| test-17 | cuestionario | opciones | Sí | Sí | Sí | 1 | — | aprobada | 0.834 | 13.82 | 5721 | 985 | 0.001065 |
-| test-18 | cuestionario | opciones | Sí | Sí | **No** | 1 | — | aprobada | 0.838 | 7.16 | 5321 | 263 | 0.000664 |
-| test-19 | cuestionario | opciones | Sí | Sí | **No** | 1 | — | aprobada | 0.896 | 7.07 | 5689 | 296 | 0.000717 |
-| test-20 | cuestionario | opciones | Sí | Sí | Sí | 1 | — | aprobada | 0.887 | 7.98 | 5606 | 336 | 0.000729 |
-| test-21 | con errores | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.858 | 7.47 | 5776 | 310 | 0.000733 |
-| test-22 | con errores | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.893 | 8.19 | 5675 | 304 | 0.000719 |
-| test-23 | paráfrasis | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.853 | 6.86 | 5725 | 282 | 0.000714 |
-| test-24 | paráfrasis | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.858 | 7.88 | 5776 | 515 | 0.000835 |
-| test-25 | corta | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.877 | 5.74 | 5563 | 145 | 0.000629 |
-| test-26 | larga | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.868 | 6.75 | 5717 | 177 | 0.00066 |
-| test-27 | ambigua | libre | — | — | Sí | 2 | — | aprobada | 0.946 | 17.98 | 16292 | 1761 | 0.00251 |
-| test-28 | ambigua | libre | — | — | Sí | 1 | — | aprobada | 0.953 | 7.92 | 6235 | 512 | 0.000879 |
-| test-29 | parcialmente respondible | libre | **No** | **No** | Sí | 1 | — | aprobada | 0.941 | 10.34 | 12403 | 652 | 0.001566 |
-| test-30 | parcialmente respondible | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.968 | 8.5 | 8078 | 473 | 0.001044 |
+| test-01 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.88 | 6.08 | 5506 | 163 | 0.000632 |
+| test-02 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.887 | 5.56 | 5771 | 150 | 0.000652 |
+| test-03 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.932 | 5.32 | 5609 | 134 | 0.000628 |
+| test-04 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.941 | 5.53 | 5570 | 306 | 0.00071 |
+| test-05 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.882 | 12.18 | 11150 | 705 | 0.001468 |
+| test-06 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.894 | 5.85 | 5673 | 215 | 0.000675 |
+| test-07 | dato | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.905 | 5.01 | 5614 | 144 | 0.000633 |
+| test-08 | dato | libre | Sí | Sí | **No** | 1 | — | aprobada | 0.866 | 5.16 | 5706 | 158 | 0.00065 |
+| test-09 | combinar | libre | **No** | **No** | Sí | 1 | — | aprobada | 0.909 | 11.34 | 12565 | 610 | 0.001561 |
+| test-10 | combinar | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.888 | 8.15 | 5569 | 490 | 0.000802 |
+| test-11 | combinar | libre | — | — | Sí | 1 | — | aprobada | 0.946 | 14.58 | 10406 | 1234 | 0.001658 |
+| test-12 | combinar | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.93 | 9.17 | 11730 | 441 | 0.001393 |
+| test-13 | premisa falsa | libre | Sí | Sí | Sí | 2 | igual | aprobada | 0.902 | 14.57 | 16965 | 806 | 0.002099 |
+| test-14 | premisa falsa | libre | Sí | Sí | **No** | 1 | — | aprobada | 0.87 | 8.71 | 10542 | 371 | 0.00124 |
+| test-15 | premisa falsa | libre | Sí | Sí | Sí | 2 | igual | aprobada | 0.888 | 19.66 | 15864 | 1490 | 0.002331 |
+| test-16 | premisa falsa | libre | Sí | Sí | Sí | 2 | igual | aprobada | 0.903 | 16.88 | 16035 | 1122 | 0.002165 |
+| test-17 | no lo dice | libre | Sí | Sí | Sí | 2 | igual | aprobada | 0.918 | 14.33 | 15885 | 992 | 0.002084 |
+| test-18 | no lo dice | libre | Sí | Sí | — | 1 | — | aprobada | 0.879 | 8.7 | 10234 | 308 | 0.001177 |
+| test-19 | no lo dice | libre | Sí | Sí | — | 1 | — | aprobada | 0.855 | 9.52 | 11209 | 391 | 0.001316 |
+| test-20 | no lo dice | libre | Sí | Sí | — | 1 | — | aprobada | 0.921 | 9.84 | 11020 | 369 | 0.001287 |
+| test-21 | cuestionario | opciones | Sí | Sí | Sí | 1 | — | aprobada | 0.901 | 5.84 | 5430 | 251 | 0.000669 |
+| test-22 | cuestionario | opciones | Sí | Sí | Sí | 1 | — | aprobada | 0.854 | 6.34 | 5522 | 282 | 0.000693 |
+| test-23 | cuestionario | opciones | Sí | Sí | Sí | 1 | — | aprobada | 0.867 | 7.07 | 5623 | 409 | 0.000767 |
+| test-24 | cuestionario | opciones | Sí | Sí | **No** | 1 | — | aprobada | 0.842 | 6.13 | 5337 | 256 | 0.000662 |
+| test-25 | cuestionario | opciones | Sí | Sí | **No** | 1 | — | aprobada | 0.909 | 6.86 | 5710 | 244 | 0.000693 |
+| test-26 | cuestionario | opciones | Sí | Sí | Sí | 1 | — | aprobada | 0.895 | 6.72 | 5627 | 352 | 0.000739 |
+| test-27 | ambigua | libre | — | — | Sí | 1 | — | aprobada | 0.95 | 7.5 | 5811 | 512 | 0.000837 |
+| test-28 | ambigua | libre | — | — | Sí | 1 | — | aprobada | 0.94 | 7.9 | 6232 | 454 | 0.00085 |
+| test-29 | parcialmente respondible | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.935 | 12.41 | 13855 | 693 | 0.001732 |
+| test-30 | parcialmente respondible | libre | Sí | Sí | Sí | 1 | — | aprobada | 0.951 | 12.16 | 8067 | 523 | 0.001068 |

@@ -1,0 +1,6 @@
+tipo,parejas,aciertos_original,aciertos_version,recall_parejas,recall_original,recall_version,recall_caida,mrr_parejas,mrr_original,mrr_version,mrr_caida,ndcg_parejas,ndcg_original,ndcg_version,ndcg_caida,context_recall_parejas,context_recall_original,context_recall_version,context_recall_caida
+con errores,2,6 de 6,6 de 6,2,1.0,1.0,0.0,2,1.0,1.0,0.0,2,1.0,1.0,0.0,1,1.0,1.0,0.0
+paráfrasis,2,6 de 6,6 de 6,2,1.0,0.25,0.75,2,0.75,0.25,0.5,2,0.7753252713598225,0.19342640361727081,0.5818988677425517,2,1.0,0.5,0.5
+corta,2,6 de 6,6 de 6,2,1.0,1.0,0.0,2,1.0,0.5,0.5,2,0.9386076576690247,0.6621780785943642,0.2764295790746605,2,1.0,1.0,0.0
+larga,2,6 de 6,6 de 6,2,1.0,0.5,0.5,2,1.0,0.5,0.5,2,1.0,0.5,0.5,2,1.0,0.5,0.5
+todas,8,24 de 24,24 de 24,8,1.0,0.6875,0.3125,8,0.9375,0.5625,0.375,8,0.9284832322572119,0.5889011205529088,0.3395821117043031,7,1.0,0.7142857142857143,0.2857142857142857
