@@ -1,5 +1,5 @@
 {
-  "descripcion": "Transcripción manual de tablas del manual del conductor PBA 2019 que no se pueden extraer bien del PDF: el texto está dentro de una imagen o la tabla se desordena al extraerla. Cada fila de la tabla está escrita como una oración. El parseo usa este texto en lugar del extraído y marca los chunks con origen 'transcripcion_manual'. Verificado contra el PDF original.",
+  "descripcion": "Transcripción manual de tablas del manual del conductor PBA 2019 que no se pueden extraer bien del PDF: el texto está dentro de una imagen o la tabla se desordena al extraerla. Cada fila de la tabla está escrita como una oración. El parseo usa este texto en lugar del extraído y marca los chunks con origen 'transcripcion_manual'.",
   "paginas": {
     "6": {
       "motivo": "La tabla de validez de la licencia para motos y cuatriciclos no se extrae: solo salen los títulos.",
