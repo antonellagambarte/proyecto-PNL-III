@@ -2,7 +2,8 @@
 
 import pandas as pd
 
-from src.rag.evaluators.resumen import con_pagina, numero, tabla_preguntas, tabla_robustez, tabla_variantes
+from src.rag.evaluators.resumen import (con_pagina, numero, tabla_corridas, tabla_juez, tabla_preguntas,
+                                        tabla_robustez, tabla_variantes)
 
 POR_PREGUNTA = pd.DataFrame({
     "id": ["p-01", "p-01", "p-02", "p-02"],
@@ -39,6 +40,32 @@ def test_tabla_preguntas():
     assert "| p-01 | ¿Cuál es la máxima? | Sí | 1.00 | 1.00 | 1.00 |" in texto
     assert "| p-02 | ¿Y la / mínima? | Sí | 0.50 | 0.50 | — |" in texto
     assert texto.count("\n") == 3
+
+
+def test_tabla_corridas():
+    """Una fila por corrida, con los aciertos, las citas y el costo total."""
+    corrida = pd.DataFrame([
+        {"id": "eval-01", "forma": "opciones", "veredicto": "aprobada", "vueltas": 1, "acierta": True,
+         "acierta_tutor_solo": True, "cita_pagina": True, "segunda_vuelta": None, "parecido": 0.9, "segundos": 5.0,
+         "segundos_tutor": 3.0, "segundos_verificador": 2.0, "tokens_entrada": 5000, "tokens_salida": 300,
+         "costo": 0.0006, "conjunto": "practica", "k_candidatos": 20, "k_fragmentos": 5},
+        {"id": "eval-02", "forma": "libre", "veredicto": "sin_respaldo", "vueltas": 2, "acierta": False,
+         "acierta_tutor_solo": False, "cita_pagina": False, "segunda_vuelta": "arruino", "parecido": 0.7,
+         "segundos": 11.0, "segundos_tutor": 7.0, "segundos_verificador": 4.0, "tokens_entrada": 9000,
+         "tokens_salida": 600, "costo": 0.0012, "conjunto": "practica", "k_candidatos": 20, "k_fragmentos": 5},
+    ])
+    texto = tabla_corridas({"final": corrida, "final_2": corrida})
+    assert texto.startswith("| Corrida | Aciertos | Cita la página esperada | Sin respaldo |")
+    assert "| final_2 | 1 de 2 | 1 de 2 | 1 | 0.8 | 8.0 | 10.7 | 0.0018 |" in texto
+
+
+def test_tabla_juez():
+    """Cada métrica del juez con su mediana, su promedio y cuántas sacaron 1, sin contar las que faltan."""
+    juzgada = pd.DataFrame({"relevancia": [1.0, 1.0, 0.0], "fidelidad": [1.0, 0.5, None]})
+    texto = tabla_juez({"test": juzgada})
+    assert "| Corrida juzgada | Answer Relevancy | Faithfulness |" in texto
+    assert ("| test | mediana 1.00, promedio 0.67, con 1: 2 de 3 | mediana 0.75, promedio 0.75, con 1: 1 de 2 |"
+            in texto)
 
 
 def test_tabla_robustez():

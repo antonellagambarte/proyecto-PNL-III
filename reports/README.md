@@ -1,12 +1,19 @@
-# Mediciones de la búsqueda
+# Mediciones
 
-Se genera con `uv run python -m scripts.resumen`, a partir de las tablas de cada carpeta. Todas las métricas son con los 5 primeros fragmentos, los que recibe el tutor.
+Se genera con `uv run python -m scripts.resumen`, a partir de las tablas de cada carpeta.
 
+- **Búsqueda:** todas las métricas con los 5 primeros fragmentos, los que recibe el tutor. Fusión con re-ranker es la búsqueda del sistema.
 - **Con alguna página correcta:** en cuántas preguntas al menos uno de los fragmentos es de una página correcta.
 - **Context recall:** una raya si la pregunta no tiene frases de evidencia que se puedan medir.
-- **Fusión con re-ranker** es la búsqueda del sistema.
+- **p50 y p95:** mediana y percentil 95.
+- **Acierto:** en las de opciones, elegir la correcta. En las libres, que la respuesta traiga el dato clave (`clave` en el archivo de preguntas).
+- **Semantic similarity:** coseno entre los embeddings de la respuesta y de la esperada, con el modelo de la búsqueda.
+- **Costo:** con los precios de `configs/config.yaml`, sin el descuento de OpenAI por caché. El costo real puede ser algo menor.
+- **Juez:** gpt-5.4, con DeepEval, sobre la primera corrida de cada conjunto.
 
 ## Práctica: 30 preguntas
+
+### Búsqueda, con las 30 que tienen página
 
 | Variante | Precision | Recall | nDCG | MRR | Context recall | Con alguna página correcta | Segundos p50 | Segundos p95 |
 |---|---|---|---|---|---|---|---|---|
@@ -50,7 +57,27 @@ Cada pregunta, con la búsqueda del sistema:
 | eval-29 | ¿Cuanto puede durar la retencion de una persona? | Sí | 1.00 | 1.00 | 1.00 |
 | eval-30 | En caso de comprobar una falta, ¿puede un agente de tránsito retener la licencia de condu… | Sí | 0.67 | 1.00 | 0.67 |
 
-## Test: 27 preguntas, sin las 3 que el manual no responde
+### Sistema completo, con 20 candidatos y 5 fragmentos
+
+Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md](practica/corridas.md).
+
+| Corrida | Aciertos | Cita la página esperada | Sin respaldo | Semantic similarity (promedio) | Segundos p50 | Segundos p95 | Costo total (US$) |
+|---|---|---|---|---|---|---|---|
+| veinte_candidatos | 29 de 30 | 29 de 30 | 0 | 0.92 | 6.7 | 15.6 | 0.0253 |
+| veinte_candidatos_2 | 29 de 30 | 29 de 30 | 1 | 0.92 | 6.3 | 11.9 | 0.0247 |
+| veinte_candidatos_3 | 29 de 30 | 29 de 30 | 0 | 0.92 | 7.2 | 11.6 | 0.0243 |
+
+### Juez
+
+Las respuestas con menos puntaje y el motivo del juez, en [juez_veinte_candidatos.md](practica/juez_veinte_candidatos.md).
+
+| Corrida juzgada | Answer Relevancy | Faithfulness |
+|---|---|---|
+| veinte_candidatos | mediana 1.00, promedio 0.98, con 1: 29 de 30 | mediana 1.00, promedio 0.96, con 1: 28 de 30 |
+
+## Test: 30 preguntas (3 de ellas no tienen página: el manual no las responde)
+
+### Búsqueda, con las 27 que tienen página
 
 | Variante | Precision | Recall | nDCG | MRR | Context recall | Con alguna página correcta | Segundos p50 | Segundos p95 |
 |---|---|---|---|---|---|---|---|---|
@@ -91,6 +118,24 @@ Cada pregunta, con la búsqueda del sistema:
 | test-29 | Si estoy saliendo de una cochera y pasa un peatón por la vereda, ¿quién tiene prioridad y… | Sí | 1.00 | 0.50 | 1.00 |
 | test-30 | Si el semáforo está en verde, pero hay tantos autos que no tengo espacio del otro lado de… | Sí | 1.00 | 0.50 | 1.00 |
 
+### Sistema completo, con 20 candidatos y 5 fragmentos
+
+Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md](test/corridas.md).
+
+| Corrida | Aciertos | Cita la página esperada | Sin respaldo | Semantic similarity (promedio) | Segundos p50 | Segundos p95 | Costo total (US$) |
+|---|---|---|---|---|---|---|---|
+| test | 27 de 27 | 24 de 27 | 0 | 0.9 | 8.0 | 14.1 | 0.0303 |
+| test_2 | 26 de 27 | 23 de 27 | 0 | 0.9 | 8.0 | 15.8 | 0.0339 |
+| test_3 | 26 de 27 | 23 de 27 | 0 | 0.9 | 8.9 | 14.4 | 0.0341 |
+
+### Juez
+
+Las respuestas con menos puntaje y el motivo del juez, en [juez_test.md](test/juez_test.md).
+
+| Corrida juzgada | Answer Relevancy | Faithfulness |
+|---|---|---|
+| test | mediana 1.00, promedio 0.91, con 1: 26 de 30 | mediana 1.00, promedio 0.83, con 1: 22 de 30 |
+
 ## Robustez
 
 Cada métrica de la pregunta original → la de su versión cambiada, promediando las parejas de cada tipo. Aciertos son los del sistema completo en sus 3 corridas, y el resto, los de la búsqueda del sistema.
@@ -112,10 +157,10 @@ En `practica/`, `test/` y `robustez/`:
 - `busqueda_tiempos.csv`: los segundos por búsqueda de cada variante (p50 y p95).
 - `busqueda_evidencias.csv`: qué frases de evidencia se pueden medir en el context recall.
 - `busqueda_tamanos.csv` (solo práctica): la búsqueda del sistema con distintas cantidades de candidatos y fragmentos.
-- `evaluacion_<configuración>.md` y `.csv`: cada corrida del sistema completo, el resumen y una fila por pregunta. `_2` y `_3` son la segunda y la tercera corrida.
-- `respuestas_<configuración>.jsonl`: las respuestas de cada corrida, con su registro.
-- `juez_<configuración>.md` y `.csv`: Answer Relevancy y Faithfulness.
-- `corridas.md`: una fila por corrida, para comparar configuraciones.
+- `evaluacion_<corrida>.md` y `.csv`: cada corrida del sistema completo, el resumen y una fila por pregunta. `_2` y `_3` son la segunda y la tercera corrida de una misma configuración.
+- `respuestas_<corrida>.jsonl`: las respuestas de cada corrida, con su registro.
+- `juez_<corrida>.md` y `.csv`: Answer Relevancy y Faithfulness de DeepEval, con el motivo del juez.
+- `corridas.md`: una fila por corrida, con todas las medidas, para comparar configuraciones.
 
 Además:
 

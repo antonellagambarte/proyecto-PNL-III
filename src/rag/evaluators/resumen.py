@@ -1,9 +1,16 @@
-"""Resumen de las mediciones de la búsqueda en un solo Markdown, para leerlas sin abrir los CSV.
+"""Resumen de las mediciones en un solo Markdown, para leerlas sin abrir los CSV.
 
 Usa las tablas que ya están en reports/. No vuelve a buscar ni llama al LLM.
 """
 
 import pandas as pd
+
+from src.rag.evaluators.juez import METRICAS
+from src.rag.evaluators.sistema import NOMBRES, resumir, tabla_md
+
+# Lo que se muestra de cada corrida del sistema completo. El resto está en corridas.md.
+COLUMNAS_CORRIDA = ["corrida", "aciertos", "cita_pagina", "sin_respaldo", "parecido_promedio",
+                    "segundos_p50", "segundos_p95", "costo_total"]
 
 VARIANTES = {"bm25": "BM25 solo", "embeddings": "Embeddings solos", "hibrida": "Fusión RRF",
              "hibrida_reranking": "Fusión con re-ranker"}
@@ -44,6 +51,26 @@ def tabla_preguntas(por_pregunta: pd.DataFrame, textos: dict[str, str]) -> str:
         texto = texto if len(texto) <= 90 else texto[:89] + "…"
         filas.append(f"| {fila.id} | {texto} | {'Sí' if fila.recall > 0 else '**No**'} | {numero(fila.recall)} "
                      f"| {numero(fila.mrr)} | {numero(fila.context_recall)} |")
+    return "\n".join(filas)
+
+
+def tabla_corridas(corridas: dict[str, pd.DataFrame]) -> str:
+    """Una fila por corrida del sistema completo, con las mismas medidas que corridas.md."""
+    resumenes = [resumir(nombre, tabla) for nombre, tabla in corridas.items()]
+    return "\n".join(tabla_md(resumenes, {columna: NOMBRES[columna] for columna in COLUMNAS_CORRIDA}))
+
+
+def tabla_juez(juzgadas: dict[str, pd.DataFrame]) -> str:
+    """Una fila por corrida juzgada: mediana, promedio y cuántas sacaron 1 en cada métrica de DeepEval."""
+    nombres = [explicacion.split(":")[0] for explicacion in METRICAS.values()]
+    filas = ["| Corrida juzgada | " + " | ".join(nombres) + " |", "|---|" + "---|" * len(METRICAS)]
+    for nombre, tabla in juzgadas.items():
+        celdas = []
+        for metrica in METRICAS:
+            notas = tabla[metrica].dropna()
+            celdas.append(f"mediana {notas.median():.2f}, promedio {notas.mean():.2f}, "
+                          f"con 1: {int((notas == 1).sum())} de {len(notas)}")
+        filas.append(f"| {nombre} | " + " | ".join(celdas) + " |")
     return "\n".join(filas)
 
 
