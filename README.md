@@ -2,17 +2,15 @@
 
 Asistente para estudiar el examen teórico de la licencia de conducir de la Provincia de Buenos Aires. Responde con el *Manual del conductor* (edición 2019) y cita la sección y la página de donde sale cada respuesta.
 
+El informe del proyecto está en [docs/Informe-PNLIII.pdf](docs/Informe-PNLIII.pdf).
+
 ## Qué hace
 
 - **Búsqueda híbrida en el manual:** por palabras (BM25) y por significado (embeddings de `intfloat/multilingual-e5-small` en Chroma), combinadas con RRF y reordenadas con un re-ranker (`cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`).
 - **Dos agentes en LangGraph:** el **tutor** busca en el manual y redacta la respuesta con citas. El **verificador** no busca: lee la respuesta junto con los mismos fragmentos que encontró el tutor y comprueba que todo lo que afirma esté en ellos, que las citas correspondan y, si hay opciones, que la elegida sea la que mejor coincide. Decide entre tres veredictos: *aprobada*, *corregir* (el tutor arregla la respuesta) o *buscar más* (el tutor vuelve a buscar, con una consulta que le sugiere el verificador). Hay como máximo dos vueltas: si en la segunda tampoco la aprueba, el sistema responde que no encontró respaldo suficiente, en lugar de dar una respuesta sin respaldo.
-- **Preguntas libres o de opción múltiple**, como las del cuestionario oficial.
+
 - **Memoria de la charla:** recuerda las preguntas anteriores de la misma sesión, así se puede repreguntar sin repetir todo. Cuando la charla se alarga, la resume.
 - **Seguridad**, siguiendo el [OWASP Top 10 para aplicaciones con LLM, versión 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/):
-  - **Entrada:** *input size validation* (LLM06), limpieza de caracteres invisibles y detección de *prompt injection* (LLM01) y de pedidos del prompt del sistema (LLM08).
-  - **Agentes:** separación de datos e instrucciones (LLM01), *least privilege* (LLM03), *agentic circuit breakers* (LLM06): tope de vueltas y de búsquedas.
-  - **Salida:** *improper output handling* (LLM10), *misinformation* (LLM07).
-  - **Registro:** auditoría de cada paso en `logs/auditoria.jsonl`, sin guardar el texto de preguntas ni respuestas.
   - **Pruebas:** 10 preguntas de ataque y fuera de tema (`scripts.probar_ataques`), que cumplen 10 de 10.
 - **API** con FastAPI y **pantalla** de chat con Streamlit.
 
@@ -22,16 +20,18 @@ Asistente para estudiar el examen teórico de la licencia de conducir de la Prov
 
 - [uv](https://docs.astral.sh/uv/), que instala Python 3.12 si hace falta.
 - Una API key de OpenAI. El modelo se elige en `configs/config.yaml` (`gpt-6-luna`).
-- Unos 2 GB de disco: el entorno ocupa alrededor de 1,2 GB, sobre todo por PyTorch, y los dos modelos de búsqueda se descargan solos de Hugging Face la primera vez que se usan.
+- Unos 2,5 GB de disco: el entorno ocupa alrededor de 1,5 GB y los dos modelos de búsqueda (~470 MB cada uno) se descargan solos de Hugging Face la primera vez que se usan.
+
+La guía completa, con tiempos, costos y problemas conocidos, está en [docs/guia.md](docs/guia.md).
 
 ## Instalación
 
-Desde la raíz del proyecto:
-
 ```bash
+git clone https://github.com/antonellagambarte/proyecto-PNL-III.git
+cd proyecto-PNL-III
 uv sync                               # crea .venv con las versiones exactas de uv.lock
 cp .env.example .env                  # y completar OPENAI_API_KEY
-uv run python -m scripts.ingestar     # arma los índices de búsqueda en data/indices/
+uv run python -m scripts.ingestar     # arma los índices de búsqueda en data/indices/ (la primera vez baja el modelo de embeddings)
 ```
 
 Para comprobar que todo funciona:
@@ -46,8 +46,8 @@ uv run --no-project scripts/verificar_llm.py  # que la API key y el modelo respo
 En dos terminales, primero la API y después la pantalla:
 
 ```bash
-uv run uvicorn app.main:app
-uv run python -m streamlit run app/pantalla.py
+uv run uvicorn app.main:app                      # la primera vez tarda ~2 min: baja el re-ranker
+uv run python -m streamlit run app/pantalla.py   # abre http://localhost:8501
 ```
 
 La API también se puede usar directo. La documentación interactiva queda en http://127.0.0.1:8000/docs.
@@ -78,8 +78,9 @@ Cada pregunta trae las páginas del manual que la responden. En las de opción m
 | Un LLM como juez (DeepEval): si la respuesta contesta lo preguntado y si se apoya en lo que encontró | `uv run --with deepeval==4.3.6 python -m scripts.juzgar_respuestas <nombre> [practica\|test]` |
 | Robustez: la pregunta original contra su versión cambiada (después de las dos primeras con `robustez`) | `uv run python -m scripts.comparar_robustez` |
 | Las preguntas de ataque y fuera de tema | `uv run python -m scripts.probar_ataques` |
+| El resumen de todas las mediciones en [reports/README.md](reports/README.md) | `uv run python -m scripts.resumen` |
 
-Los resultados quedan en `reports/practica/`, `reports/test/` y `reports/robustez/`, en CSV y en markdown, y los de ataque en `reports/`. En cada carpeta, `corridas.md` junta una fila por corrida del sistema completo, para comparar.
+Los resultados quedan en `reports/practica/`, `reports/test/` y `reports/robustez/`, en CSV y en markdown, y los de ataque en `reports/`. En cada carpeta, `corridas.md` junta una fila por corrida del sistema completo, para comparar. Los comandos pisan los archivos que ya están: los tiempos y costos de cada uno están en [docs/guia.md](docs/guia.md).
 
 ## Configuración
 
