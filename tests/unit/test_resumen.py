@@ -2,8 +2,8 @@
 
 import pandas as pd
 
-from src.rag.evaluators.resumen import (con_pagina, numero, tabla_corridas, tabla_juez, tabla_preguntas,
-                                        tabla_robustez, tabla_variantes)
+from src.rag.evaluators.resumen import (con_pagina, numero, tabla_configuraciones, tabla_corridas, tabla_juez,
+                                        tabla_preguntas, tabla_robustez, tabla_variantes)
 
 POR_PREGUNTA = pd.DataFrame({
     "id": ["p-01", "p-01", "p-02", "p-02"],
@@ -57,6 +57,19 @@ def test_tabla_corridas():
     texto = tabla_corridas({"final": corrida, "final_2": corrida})
     assert texto.startswith("| Corrida | Aciertos | Cita la página esperada | Sin respaldo |")
     assert "| final_2 | 1 de 2 | 1 de 2 | 1 | 0.8 | 8.0 | 10.7 | 0.0018 |" in texto
+
+
+def test_tabla_configuraciones():
+    """Junta las corridas que solo difieren en el final _2 o _3 y promedia sus resúmenes."""
+    filas = [{"id": "eval-01", "forma": "opciones", "veredicto": "aprobada", "vueltas": 1, "acierta": True,
+              "acierta_tutor_solo": True, "cita_pagina": True, "segunda_vuelta": None, "parecido": 0.9,
+              "segundos": 4.0, "segundos_tutor": 3.0, "segundos_verificador": 1.0, "tokens_entrada": 5000,
+              "tokens_salida": 300, "costo": 0.0006, "conjunto": "practica", "k_candidatos": 20, "k_fragmentos": 5}]
+    una = pd.DataFrame(filas)
+    otra = pd.DataFrame([{**filas[0], "acierta": False, "segundos": 6.0, "tokens_entrada": 7000, "costo": 0.0008}])
+    texto = tabla_configuraciones({"final": una, "final_2": otra})
+    assert "| final | 20 | 5 | 2 | 0.5 de 1 | 5.0 | 5.0 | 3.0 | 1.0 | 6000 | 300 | 0.00070 | 0.0007 |" in texto
+    assert texto.count("\n") == 2
 
 
 def test_tabla_juez():

@@ -67,6 +67,14 @@ Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md
 | veinte_candidatos_2 | 29 de 30 | 29 de 30 | 1 | 0.92 | 6.3 | 11.9 | 0.0247 |
 | veinte_candidatos_3 | 29 de 30 | 29 de 30 | 0 | 0.92 | 7.2 | 11.6 | 0.0243 |
 
+Promedio de las corridas de cada configuración probada:
+
+| Configuración | Candidatos | Fragmentos | Corridas | Aciertos | Segundos p50 | Segundos p95 | Tutor p50 (s) | Verificador p50 (s) | Tokens de entrada | Tokens de salida | Costo por pregunta (US$) | Costo total (US$) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| antes | 30 | 5 | 3 | 28.0 de 30 | 6.7 | 15.1 | 4.2 | 2.2 | 6668 | 393 | 0.00086 | 0.0259 |
+| cuatro_fragmentos | 30 | 4 | 3 | 28.3 de 30 | 6.8 | 13.2 | 4.5 | 2.2 | 5613 | 375 | 0.00075 | 0.0225 |
+| veinte_candidatos | 20 | 5 | 3 | 29.0 de 30 | 6.7 | 13.0 | 4.4 | 2.2 | 6464 | 358 | 0.00082 | 0.0248 |
+
 ### Juez
 
 Las respuestas con menos puntaje y el motivo del juez, en [juez_veinte_candidatos.md](practica/juez_veinte_candidatos.md).
@@ -127,6 +135,12 @@ Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md
 | test | 27 de 27 | 24 de 27 | 0 | 0.9 | 8.0 | 14.1 | 0.0303 |
 | test_2 | 26 de 27 | 23 de 27 | 0 | 0.9 | 8.0 | 15.8 | 0.0339 |
 | test_3 | 26 de 27 | 23 de 27 | 0 | 0.9 | 8.9 | 14.4 | 0.0341 |
+
+Promedio de las corridas de cada configuración probada:
+
+| Configuración | Candidatos | Fragmentos | Corridas | Aciertos | Segundos p50 | Segundos p95 | Tutor p50 (s) | Verificador p50 (s) | Tokens de entrada | Tokens de salida | Costo por pregunta (US$) | Costo total (US$) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| test | 20 | 5 | 3 | 26.3 de 27 | 8.3 | 14.8 | 5.7 | 2.3 | 8533 | 477 | 0.00109 | 0.0328 |
 
 ### Juez
 

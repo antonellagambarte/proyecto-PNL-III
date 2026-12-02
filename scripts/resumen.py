@@ -11,7 +11,8 @@ import pandas as pd
 
 from src.common.config import cargar_config, resolver_ruta
 from src.common.jsonl import leer_jsonl
-from src.rag.evaluators.resumen import tabla_corridas, tabla_juez, tabla_preguntas, tabla_robustez, tabla_variantes
+from src.rag.evaluators.resumen import (tabla_configuraciones, tabla_corridas, tabla_juez, tabla_preguntas,
+                                        tabla_robustez, tabla_variantes)
 from src.rag.evaluators.sistema import CONJUNTOS, EXPLICACION
 
 ARCHIVOS = """## Qué hay en cada carpeta
@@ -78,6 +79,8 @@ def main() -> None:
             f"### Sistema completo, con {candidatos} candidatos y {k} fragmentos\n",
             f"Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md]({conjunto}/corridas.md).\n",
             tabla_corridas(finales) + "\n",
+            "Promedio de las corridas de cada configuración probada:\n",
+            tabla_configuraciones(corridas) + "\n",
             "### Juez\n",
             "Las respuestas con menos puntaje y el motivo del juez, en "
             + ", ".join(f"[juez_{nombre}.md]({conjunto}/juez_{nombre}.md)" for nombre in juzgadas) + ".\n",
