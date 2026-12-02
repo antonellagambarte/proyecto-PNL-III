@@ -22,16 +22,19 @@ Asistente para estudiar el examen teórico de la licencia de conducir de la Prov
 
 - [uv](https://docs.astral.sh/uv/), que instala Python 3.12 si hace falta.
 - Una API key de OpenAI. El modelo se elige en `configs/config.yaml` (`gpt-6-luna`).
-- Unos 2 GB de disco: el entorno ocupa alrededor de 1,2 GB, sobre todo por PyTorch, y los dos modelos de búsqueda se descargan solos de Hugging Face la primera vez que se usan.
+- Unos 2,5 GB de disco en Windows y Mac (más en Linux, porque PyTorch trae CUDA): el entorno ocupa alrededor de 1,5 GB y los dos modelos de búsqueda (~470 MB cada uno) se descargan solos de Hugging Face la primera vez que se usan.
+- Windows 10 u 11, Linux o Mac con Apple Silicon y macOS 14 o más nuevo. En Windows, clonar en una ruta corta, por ejemplo `C:\proyectos\`.
+
+La guía completa, con tiempos, costos y problemas conocidos, está en [docs/guia.md](docs/guia.md).
 
 ## Instalación
 
-Desde la raíz del proyecto:
-
 ```bash
+git clone https://github.com/antonellagambarte/proyecto-PNL-III.git
+cd proyecto-PNL-III
 uv sync                               # crea .venv con las versiones exactas de uv.lock
 cp .env.example .env                  # y completar OPENAI_API_KEY
-uv run python -m scripts.ingestar     # arma los índices de búsqueda en data/indices/
+uv run python -m scripts.ingestar     # arma los índices de búsqueda en data/indices/ (la primera vez baja el modelo de embeddings)
 ```
 
 Para comprobar que todo funciona:
@@ -46,8 +49,8 @@ uv run --no-project scripts/verificar_llm.py  # que la API key y el modelo respo
 En dos terminales, primero la API y después la pantalla:
 
 ```bash
-uv run uvicorn app.main:app
-uv run python -m streamlit run app/pantalla.py
+uv run uvicorn app.main:app                      # la primera vez tarda ~2 min: baja el re-ranker
+uv run python -m streamlit run app/pantalla.py   # abre http://localhost:8501
 ```
 
 La API también se puede usar directo. La documentación interactiva queda en http://127.0.0.1:8000/docs.
@@ -59,6 +62,8 @@ La API también se puede usar directo. La documentación interactiva queda en ht
 curl -X POST http://127.0.0.1:8000/consultas -H "Content-Type: application/json" \
      -d '{"pregunta": "¿Cuál es la velocidad máxima en avenidas?"}'
 ```
+
+En Windows este `curl` no anda (las tildes llegan mal): usar `/docs`, en `POST /consultas` → *Try it out*.
 
 ## Evaluación
 
@@ -78,8 +83,10 @@ Cada pregunta trae las páginas del manual que la responden. En las de opción m
 | Un LLM como juez (DeepEval): si la respuesta contesta lo preguntado y si se apoya en lo que encontró | `uv run --with deepeval==4.3.6 python -m scripts.juzgar_respuestas <nombre> [practica\|test]` |
 | Robustez: la pregunta original contra su versión cambiada (después de las dos primeras con `robustez`) | `uv run python -m scripts.comparar_robustez` |
 | Las preguntas de ataque y fuera de tema | `uv run python -m scripts.probar_ataques` |
+| Las figuras 2 y 3 del informe | `uv run --with matplotlib==3.11.2 python -m scripts.graficos` |
+| El resumen de todas las mediciones en `reports/README.md` | `uv run python -m scripts.resumen` |
 
-Los resultados quedan en `reports/practica/`, `reports/test/` y `reports/robustez/`, en CSV y en markdown, y los de ataque en `reports/`. En cada carpeta, `corridas.md` junta una fila por corrida del sistema completo, para comparar.
+Los resultados quedan en `reports/practica/`, `reports/test/` y `reports/robustez/`, en CSV y en markdown, y los de ataque en `reports/`. En cada carpeta, `corridas.md` junta una fila por corrida del sistema completo, para comparar. Los comandos pisan los archivos que ya están: los tiempos y costos de cada uno están en [docs/guia.md](docs/guia.md).
 
 ## Configuración
 
