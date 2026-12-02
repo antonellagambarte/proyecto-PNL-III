@@ -2,17 +2,15 @@
 
 Asistente para estudiar el examen teórico de la licencia de conducir de la Provincia de Buenos Aires. Responde con el *Manual del conductor* (edición 2019) y cita la sección y la página de donde sale cada respuesta.
 
+El informe del proyecto está en [docs/Informe-PNLIII.pdf](docs/Informe-PNLIII.pdf).
+
 ## Qué hace
 
 - **Búsqueda híbrida en el manual:** por palabras (BM25) y por significado (embeddings de `intfloat/multilingual-e5-small` en Chroma), combinadas con RRF y reordenadas con un re-ranker (`cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`).
 - **Dos agentes en LangGraph:** el **tutor** busca en el manual y redacta la respuesta con citas. El **verificador** no busca: lee la respuesta junto con los mismos fragmentos que encontró el tutor y comprueba que todo lo que afirma esté en ellos, que las citas correspondan y, si hay opciones, que la elegida sea la que mejor coincide. Decide entre tres veredictos: *aprobada*, *corregir* (el tutor arregla la respuesta) o *buscar más* (el tutor vuelve a buscar, con una consulta que le sugiere el verificador). Hay como máximo dos vueltas: si en la segunda tampoco la aprueba, el sistema responde que no encontró respaldo suficiente, en lugar de dar una respuesta sin respaldo.
-- **Preguntas libres o de opción múltiple**, como las del cuestionario oficial.
+
 - **Memoria de la charla:** recuerda las preguntas anteriores de la misma sesión, así se puede repreguntar sin repetir todo. Cuando la charla se alarga, la resume.
 - **Seguridad**, siguiendo el [OWASP Top 10 para aplicaciones con LLM, versión 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/):
-  - **Entrada:** *input size validation* (LLM06), limpieza de caracteres invisibles y detección de *prompt injection* (LLM01) y de pedidos del prompt del sistema (LLM08).
-  - **Agentes:** separación de datos e instrucciones (LLM01), *least privilege* (LLM03), *agentic circuit breakers* (LLM06): tope de vueltas y de búsquedas.
-  - **Salida:** *improper output handling* (LLM10), *misinformation* (LLM07).
-  - **Registro:** auditoría de cada paso en `logs/auditoria.jsonl`, sin guardar el texto de preguntas ni respuestas.
   - **Pruebas:** 10 preguntas de ataque y fuera de tema (`scripts.probar_ataques`), que cumplen 10 de 10.
 - **API** con FastAPI y **pantalla** de chat con Streamlit.
 
@@ -22,8 +20,7 @@ Asistente para estudiar el examen teórico de la licencia de conducir de la Prov
 
 - [uv](https://docs.astral.sh/uv/), que instala Python 3.12 si hace falta.
 - Una API key de OpenAI. El modelo se elige en `configs/config.yaml` (`gpt-6-luna`).
-- Unos 2,5 GB de disco en Windows y Mac (más en Linux, porque PyTorch trae CUDA): el entorno ocupa alrededor de 1,5 GB y los dos modelos de búsqueda (~470 MB cada uno) se descargan solos de Hugging Face la primera vez que se usan.
-- Windows 10 u 11, Linux o Mac con Apple Silicon y macOS 14 o más nuevo. En Windows, clonar en una ruta corta, por ejemplo `C:\proyectos\`.
+- Unos 2,5 GB de disco: el entorno ocupa alrededor de 1,5 GB y los dos modelos de búsqueda (~470 MB cada uno) se descargan solos de Hugging Face la primera vez que se usan.
 
 La guía completa, con tiempos, costos y problemas conocidos, está en [docs/guia.md](docs/guia.md).
 
@@ -63,8 +60,6 @@ curl -X POST http://127.0.0.1:8000/consultas -H "Content-Type: application/json"
      -d '{"pregunta": "¿Cuál es la velocidad máxima en avenidas?"}'
 ```
 
-En Windows este `curl` no anda (las tildes llegan mal): usar `/docs`, en `POST /consultas` → *Try it out*.
-
 ## Evaluación
 
 Las preguntas están en `data/processed/`:
@@ -83,8 +78,7 @@ Cada pregunta trae las páginas del manual que la responden. En las de opción m
 | Un LLM como juez (DeepEval): si la respuesta contesta lo preguntado y si se apoya en lo que encontró | `uv run --with deepeval==4.3.6 python -m scripts.juzgar_respuestas <nombre> [practica\|test]` |
 | Robustez: la pregunta original contra su versión cambiada (después de las dos primeras con `robustez`) | `uv run python -m scripts.comparar_robustez` |
 | Las preguntas de ataque y fuera de tema | `uv run python -m scripts.probar_ataques` |
-| Las figuras 2 y 3 del informe | `uv run --with matplotlib==3.11.2 python -m scripts.graficos` |
-| El resumen de todas las mediciones en `reports/README.md` | `uv run python -m scripts.resumen` |
+| El resumen de todas las mediciones en [reports/README.md](reports/README.md) | `uv run python -m scripts.resumen` |
 
 Los resultados quedan en `reports/practica/`, `reports/test/` y `reports/robustez/`, en CSV y en markdown, y los de ataque en `reports/`. En cada carpeta, `corridas.md` junta una fila por corrida del sistema completo, para comparar. Los comandos pisan los archivos que ya están: los tiempos y costos de cada uno están en [docs/guia.md](docs/guia.md).
 
