@@ -57,6 +57,15 @@ Cada pregunta, con la búsqueda del sistema:
 | eval-29 | ¿Cuanto puede durar la retencion de una persona? | Sí | 1.00 | 1.00 | 1.00 |
 | eval-30 | En caso de comprobar una falta, ¿puede un agente de tránsito retener la licencia de condu… | Sí | 0.67 | 1.00 | 0.67 |
 
+La búsqueda del sistema con distintas cantidades de candidatos, con 5 fragmentos y medidas en la misma pasada (de `busqueda_tamanos.csv`):
+
+| Candidatos | Recall | Segundos p50 | Segundos p95 |
+|---|---|---|---|
+| 10 | 0.89 | 0.32 | 0.37 |
+| 15 | 0.86 | 0.43 | 0.53 |
+| 20 | 0.87 | 0.56 | 0.66 |
+| 30 | 0.92 | 0.83 | 1.00 |
+
 ### Sistema completo, con 20 candidatos y 5 fragmentos
 
 Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md](practica/corridas.md).

@@ -62,6 +62,15 @@ def tabla_corridas(corridas: dict[str, pd.DataFrame]) -> str:
     return "\n".join(tabla_md(resumenes, {columna: NOMBRES[columna] for columna in COLUMNAS_CORRIDA}))
 
 
+def tabla_tamanos(tamanos: pd.DataFrame, fragmentos: int) -> str:
+    """La búsqueda del sistema con cada cantidad de candidatos, con los fragmentos que recibe el tutor."""
+    filas = ["| Candidatos | Recall | Segundos p50 | Segundos p95 |", "|---|---|---|---|"]
+    for fila in tamanos[tamanos["fragmentos"] == fragmentos].itertuples():
+        filas.append(f"| {fila.candidatos} | {numero(fila.recall)} | {numero(fila.segundos_p50)} "
+                     f"| {numero(fila.segundos_p95)} |")
+    return "\n".join(filas)
+
+
 def tabla_configuraciones(corridas: dict[str, pd.DataFrame]) -> str:
     """Una fila por configuración, con el promedio de sus corridas.
 

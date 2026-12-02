@@ -3,7 +3,7 @@
 import pandas as pd
 
 from src.rag.evaluators.resumen import (con_pagina, numero, tabla_configuraciones, tabla_corridas, tabla_juez,
-                                        tabla_preguntas, tabla_robustez, tabla_variantes)
+                                        tabla_preguntas, tabla_robustez, tabla_tamanos, tabla_variantes)
 
 POR_PREGUNTA = pd.DataFrame({
     "id": ["p-01", "p-01", "p-02", "p-02"],
@@ -57,6 +57,16 @@ def test_tabla_corridas():
     texto = tabla_corridas({"final": corrida, "final_2": corrida})
     assert texto.startswith("| Corrida | Aciertos | Cita la página esperada | Sin respaldo |")
     assert "| final_2 | 1 de 2 | 1 de 2 | 1 | 0.8 | 8.0 | 10.7 | 0.0018 |" in texto
+
+
+def test_tabla_tamanos():
+    """Solo las filas con los fragmentos que recibe el tutor, una por cantidad de candidatos."""
+    tamanos = pd.DataFrame({"candidatos": [20, 20, 30], "fragmentos": [4, 5, 5], "recall": [0.8, 0.8722, 0.9167],
+                            "segundos_p50": [0.5, 0.558, 0.829], "segundos_p95": [0.6, 0.662, 0.995]})
+    texto = tabla_tamanos(tamanos, 5)
+    assert "| 20 | 0.87 | 0.56 | 0.66 |" in texto
+    assert "| 30 | 0.92 | 0.83 | 0.99 |" in texto
+    assert texto.count("\n") == 3
 
 
 def test_tabla_configuraciones():

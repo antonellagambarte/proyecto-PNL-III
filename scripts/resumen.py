@@ -12,7 +12,7 @@ import pandas as pd
 from src.common.config import cargar_config, resolver_ruta
 from src.common.jsonl import leer_jsonl
 from src.rag.evaluators.resumen import (tabla_configuraciones, tabla_corridas, tabla_juez, tabla_preguntas,
-                                        tabla_robustez, tabla_variantes)
+                                        tabla_robustez, tabla_tamanos, tabla_variantes)
 from src.rag.evaluators.sistema import CONJUNTOS, EXPLICACION
 
 ARCHIVOS = """## Qué hay en cada carpeta
@@ -76,6 +76,10 @@ def main() -> None:
             tabla_variantes(promedios, por_pregunta, pd.read_csv(carpeta / "busqueda_tiempos.csv")) + "\n",
             "Cada pregunta, con la búsqueda del sistema:\n",
             tabla_preguntas(por_pregunta, {p["id"]: p["pregunta"] for p in preguntas}) + "\n",
+            *([f"La búsqueda del sistema con distintas cantidades de candidatos, con {k} fragmentos y medidas "
+               "en la misma pasada (de `busqueda_tamanos.csv`):\n",
+               tabla_tamanos(pd.read_csv(carpeta / "busqueda_tamanos.csv"), k) + "\n"]
+              if (carpeta / "busqueda_tamanos.csv").exists() else []),
             f"### Sistema completo, con {candidatos} candidatos y {k} fragmentos\n",
             f"Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md]({conjunto}/corridas.md).\n",
             tabla_corridas(finales) + "\n",
