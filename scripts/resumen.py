@@ -31,6 +31,7 @@ En `practica/`, `test/` y `robustez/`:
 
 Además:
 
+- `test/revision_a_mano.md`: las respuestas del test que se leyeron a mano y los aciertos que quedan.
 - `robustez/caida.md`, `caida.csv` y `caida_por_pareja.csv`: la pregunta original contra su versión cambiada, por tipo de cambio y por pareja.
 - `ataques.md` y `ataques.csv`: las preguntas de ataque y fuera de tema.
 - `figuras/`: las figuras 2 y 3 del informe (`scripts.graficos`).
@@ -83,6 +84,9 @@ def main() -> None:
             f"### Sistema completo, con {candidatos} candidatos y {k} fragmentos\n",
             f"Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md]({conjunto}/corridas.md).\n",
             tabla_corridas(finales) + "\n",
+            *(["Las respuestas que la clave no puede decidir se leyeron a mano. Cada una y los aciertos que "
+               f"quedan, en [revision_a_mano.md]({conjunto}/revision_a_mano.md).\n"]
+              if (carpeta / "revision_a_mano.md").exists() else []),
             "Promedio de las corridas de cada configuración probada:\n",
             tabla_configuraciones(corridas) + "\n",
             "### Juez\n",

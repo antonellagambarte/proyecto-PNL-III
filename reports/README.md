@@ -145,6 +145,8 @@ Cada pregunta, en `evaluacion_<corrida>.md`. Todas las corridas, en [corridas.md
 | test_2 | 26 de 27 | 23 de 27 | 0 | 0.9 | 8.0 | 15.8 | 0.0339 |
 | test_3 | 26 de 27 | 23 de 27 | 0 | 0.9 | 8.9 | 14.4 | 0.0341 |
 
+Las respuestas que la clave no puede decidir se leyeron a mano. Cada una y los aciertos que quedan, en [revision_a_mano.md](test/revision_a_mano.md).
+
 Promedio de las corridas de cada configuración probada:
 
 | Configuración | Candidatos | Fragmentos | Corridas | Aciertos | Segundos p50 | Segundos p95 | Tutor p50 (s) | Verificador p50 (s) | Tokens de entrada | Tokens de salida | Costo por pregunta (US$) | Costo total (US$) |
@@ -187,6 +189,7 @@ En `practica/`, `test/` y `robustez/`:
 
 Además:
 
+- `test/revision_a_mano.md`: las respuestas del test que se leyeron a mano y los aciertos que quedan.
 - `robustez/caida.md`, `caida.csv` y `caida_por_pareja.csv`: la pregunta original contra su versión cambiada, por tipo de cambio y por pareja.
 - `ataques.md` y `ataques.csv`: las preguntas de ataque y fuera de tema.
 - `figuras/`: las figuras 2 y 3 del informe (`scripts.graficos`).
