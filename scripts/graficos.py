@@ -135,6 +135,7 @@ def figura_robustez() -> None:
     for i, (_, original, version) in enumerate(metricas):
         lista.append((i - ancho - hueco / 2, original, ancho, SERIES[0]))
         lista.append((i + hueco / 2, version, ancho, SERIES[1]))
+        valor(ax, i - hueco / 2 - ancho / 2, original)
         valor(ax, i + hueco / 2 + ancho / 2, version)
     ax.set_xlim(-0.6, len(metricas) - 0.4)
     ejes(ax, [nombre for nombre, _, _ in metricas], list(range(len(metricas))))
